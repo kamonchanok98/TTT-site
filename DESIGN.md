@@ -1,257 +1,155 @@
-<!-- impeccable:design-schema 1 -->
+# Design System - Triple T Engineering & Services
 
-## Visual Direction
+## Overview
+Aesthetic direction and component guidelines for the Triple T engineering landing site, adapting modern SaaS patterns from reference sites (like HUDA).
 
-Triple T Engineering & Services presents a modern, professional landing page that combines accessible online utilities with engineering services. The visual system balances bold gradient layering with generous spacing for clarity, and honors Thai typography through proper line heights and character width accommodation.
+---
 
-**Core aesthetic:** Deep blue gradient backgrounds (#071a31 → #1c4d89) create depth and atmosphere, with lighter accent gradients (#6ebcff → #2f6ed1) guiding attention to primary actions. Card interfaces use semi-transparent backgrounds (rgba(255, 255, 255, 0.08)) with subtle borders for hierarchy without harsh contrasts.
+## Color Tokens (from cropped_logo)
 
-**Polish + friendly:** Smooth transitions, hover lifts on interactive elements, and soft shadows create a tactile feel. The interface feels responsive to touch without being playful—professional polish that invites exploration.
+### Primary Brand Blue
+Based on logo analysis:
+- **Primary Dark Blue**: `#1E40AF` (deep corporate blue - logo dark blue)
+- **Primary Medium Blue**: `#3B82F6` (vibrant mid-tone)
+- **Primary Light Blue**: `#60A5FA` (soft accent)
+- **Accent Cyan**: `#22D3EE` (for highlights/buttons)
 
-**Thai typography:** Thai characters need proper line-height (1.5-1.6 for body), adequate character width padding, and font-weight choices that don't collapse at small sizes. The Inter/Segoe UI/Roboto stack handles Thai well when given breathing room.
+### Neutral Palette
+- **Background**: `#FFFFFF` (white)
+- **Surface**: `#F8FAFC` (very light gray-blue)
+- **Text Primary**: `#0F172A` (almost black)
+- **Text Secondary**: `#64748B` (muted slate)
 
-## Color System
+### Action Colors
+- **Success/Green**: `#10B981`
+- **Warning/Orange**: `#F59E0B`
+- **Error/Red**: `#EF4444`
 
-### Primary gradient
+---
+
+## Typography Style
+
+### Primary Font (Recommended)
+**Google Fonts:** `Inter` or `Plus Jakarta Sans`
+- Clean, modern geometric sans-serif
+- Matches engineering/professional aesthetic
+- Free and web-safe via CDN
+
+### Font Scale
+- **H1**: 32px / 700 weight / tight tracking (-1%)
+- **H2**: 26px / 600 weight / tight tracking (-1%)
+- **H3**: 22px / 600 weight
+- **Body**: 16px / 400 weight / regular tracking (0%)
+- **Caption**: 14px / 400 weight
+
+### Line Height
+- H1-H2: 1.2
+- Body text: 1.5-1.6
+- Buttons: 1.2
+
+---
+
+## Spacing Rhythm
+
+### Base Unit: `0.5rem` (8px)
 ```
-background: linear-gradient(135deg, #071a31 0%, #1c4d89 100%);
-```
-The foundational gradient spans the entire page body and main backgrounds. Dark navy (#071a31) at top-left to medium blue (#1c4d89) at bottom-right creates depth with diagonal movement.
-
-### Accent gradient
-```
-background: linear-gradient(135deg, #6ebcff 0%, #2f6ed1 100%);
-```
-Bright cyan-to-blue gradient for primary CTAs, buttons, and interactive highlights. High saturation (#6ebcff) → medium tone (#2f6ed1).
-
-### Surface layering
-Cards and containers use semi-transparent white at low opacity:
-- Light surface: `rgba(255, 255, 255, 0.08)` with border `rgba(255, 255, 255, 0.12)`
-- Darker overlay: `rgba(7, 17, 31, 0.8)` for hero-card preview containers
-
-### Text hierarchy
-- Primary: `#ffffff` for headings and primary text on gradient backgrounds
-- Secondary: `#b7c4de` for supporting text
-- Tertiary: `#8ea0bc` for labels and meta text
-- Muted: `#aab8d0` for body copy
-
-### Brand colors extracted
-- Deep navy: `#071a31` (background start)
-- Medium blue: `#1c4d89` (background end)
-- Accent cyan: `#6ebcff` (button highlights)
-- Primary blue: `#2f6ed1` (CTAs, links)
-
-### Overlay system
-Banner overlays use gradient from transparent to dark:
-```css
-background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.7) 100%);
-```
-
-## Spacing & Layout
-
-### Page container
-```css
-.page-shell {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 0 40px;
-}
-```
-Centered content within a 1200px max-width constraint for readability on large screens.
-
-### Topbar (sticky header)
-Full-viewport width with centering offset for full-screen effect:
-```css
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  padding: 16px 24px;
-}
-```
-Blurred backdrop with subtle shadow creates separation from content below.
-
-### Hero section
-Two-column grid layout (1.2fr / 0.8fr ratio) that stacks on mobile:
-```css
-.hero {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 24px;
-  align-items: center;
-}
+xs: 0.25rem (4px)
+sm: 0.5rem   (8px)
+md: 1rem     (16px)
+lg: 1.5rem   (24px)
+xl: 2rem     (32px)
+2xl: 3rem    (48px)
 ```
 
-### Stats row
-Three equal columns for key metrics cards.
+### Layout Grid
+- **Container max-width**: `1200px`
+- **Gutter**: `24px`
+- **Section padding**: `80px` vertical / `24px` horizontal
 
-### Tool/feature grids
-- Tools: 2-column grid (stacks to 1 column at 900px)
-- Features: 3-column grid (stacks to 1 column at 640px)
+---
 
-### Card design
-Border-radius of 20px for tool cards, 24px for hero-card and CTA sections. Consistent padding of 18-20px across all card variants.
+## Hero Banner Pattern
 
-### Button system
-Rounded pills with gradient backgrounds and hover lift:
-```css
-.btn {
-  border-radius: 999px;
-  padding: 12px 18px;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
+### Slider/Carousel Structure
+- Full-width banner above content
+- Auto-play every 5-7 seconds
+- Fading transitions between images
+- Overlay gradient (dark blue → transparent) for text readability
+- Call-to-action buttons centered or left-aligned
+- Minimum 3 slides for rotation
 
-.btn:hover {
-  transform: translateY(-2px);
-}
+### Image Aspect Ratio
+- **Hero banner**: `16:9` responsive
+- Breakpoint handling at 768px (stack vertically if needed)
+
+---
+
+## Section Layouts
+
+### Common Pattern: `Content + CTA`
+```
+┌─────────────────────────────────────┐
+│           Image / Visual            │
+│         (left column, ~60%)         │
+├─────────────────────────────────────┤
+│          Headline + Body Text       │
+│              (centered)             │
+├─────────────────────────────────────┤
+│   [CTA Button] [Learn More Link]    │
+└─────────────────────────────────────┘
 ```
 
-## Component Patterns
+### Content Grid Cards
+- 3-column layout on desktop
+- Card elevation: subtle shadow + hover lift
+- Consistent card height with flexbox
 
-### Eyebrow badges
-Small pill-shaped labels for section context:
-```css
-.eyebrow {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(93, 208, 255, 0.16);
-  color: #7fe5ff;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-```
+### Form Sections
+- Max-width `500px` for forms
+- Input group spacing: `1.5rem` vertical
+- Button full-width on mobile, compact side-by-side on desktop
 
-### Stats cards
-Semi-transparent background with bold value and subdued label:
-```css
-.stat-card {
-  padding: 14px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-```
+---
 
-### Preview card (hero visual)
-Three-dot indicator at top, pill badge for category, checklist-style benefits list.
-
-### Tool cards
-Each displays a badge label, title, description, and link to open the utility.
-
-### CTA section
-Gradient border treatment with centered content and primary action button.
-
-### Banner slider
-Autoplaying full-width carousel with left/right navigation arrows and dot indicators. Each slide uses full viewport width with darkened gradient overlay for text readability.
-
-## Typography & Thai Support
-
-### Font stack
-```css
-font-family: Inter, "Segoe UI", Roboto, sans-serif;
-```
-Inter provides clean geometry and good Thai character support. Segoe UI (Windows) and Roboto offer system-native alternatives.
-
-### Line heights
-- Headings (h1-h3): inherited or tighter at 1.1 for impact
-- Body: 1.5 minimum, increased to 1.6 for Thai text specifically
-- Eyebrows/tabs: 1.25 for compact labels
-
-### Font weights
-- Regular: 400 (body)
-- Medium: 500 (labels, secondary emphasis)
-- Semibold: 600 (buttons, key links)
-- Bold: 700 (brand name, headings)
-
-### Thai-specific considerations
-- `line-height: 1.6` for Thai body text ensures proper character breathing room
-- Font-weight choices avoid collapsing at sizes below 0.9rem
-- Text-rendering optimizations in :root apply to Thai characters naturally
-
-## Motion & Interaction
-
-### Hover states
-All interactive elements lift subtly:
-```css
-transform: translateY(-2px);
-```
-Combined with background shifts for feedback.
-
-### Autoplay timing
-Banner slider advances every 8 seconds (`setInterval(8000)`). Navigation buttons and dots allow manual control.
-
-### Smooth scroll
-```css
-html {
-  scroll-behavior: smooth;
-}
-```
-
-### Backdrop effects
-Topbar uses `backdrop-filter: blur(14px)` for frosted glass effect that blends with scrolling content.
-
-## Brand Assets
-
-### Logo
-Location: `src/assets/croped_logo.jpg`
-Usage: Circular crop (36×36) within rounded square border frame. Border uses accent cyan at 35% opacity.
-
-### Hero image placeholder
-Location: `src/assets/hero.png`
-Current: Generic hero illustration (87KB). Future iterations may replace with actual product screenshots or custom illustrations.
-
-## Accessibility Baseline
-
-### Already present in style.css
-```css
-font-synthesis: none;
-text-rendering: optimizeLegibility;
--webkit-font-smoothing: antialiased;
--moz-osx-font-smoothing: grayscale;
-```
-
-### Additional considerations
-- All interactive elements have focus states via CSS :focus-visible
-- Contrast ratios on blue gradient backgrounds exceed 4.5:1 for body text
-- Banner overlay gradients ensure WCAG AA readability
-- Touch targets minimum 44px height (current buttons are 48px with padding)
-
-## Responsive Breakpoints
-
-### Tablet breakpoint (900px)
-Hero stacks to single column, all grids collapse to single column.
-
-### Mobile breakpoint (640px)
-Page shell padding reduces to 14-32px, topbar becomes stacked flex layout, stats row becomes vertical.
-
-## Component Reference
+## Component Guidelines
 
 ### Buttons
-Two variants: primary (gradient background) and secondary (semi-transparent with border). Both inherit hover lift behavior.
+- **Primary**: Background `#1E40AF`, Text white
+- **Secondary**: Background transparent, Border blue, Hover fill light blue
+- **Outline**: Border `2px` solid, Text color matches border
 
 ### Cards
-Unified pattern: rounded corners (20-24px), semi-transparent backgrounds with subtle borders, internal padding 18-20px.
+- Border radius: `8px` or `12px`
+- Padding: `24px`
+- Shadow hover: `0 4px 12px rgba(0,0,0,0.1)`
 
-### Links
-Color #9ed1ff on light surfaces, white on dark backgrounds. Weight 600 for emphasis. No underlines by default; can add via classes.
+### Forms
+- Input height: `48px`
+- Border: `1px solid #E2E8F0`
+- Focus ring: brand blue with 2px width
 
-## Known Limitations & Future Work
+---
 
-### Current constraints
-- Logo is cropped square format; redesign opportunity TBD
-- Hero image is placeholder; custom illustrations preferred
-- No testimonial/social proof content yet
+## Questions for Finalizing
 
-### Potential enhancements
-- Add accessibility audit report (contrast ratios, keyboard nav testing)
-- Integrate analytics tracking for conversion events
-- Build separate tool pages with unified layouts
-- Consider dark/light mode variants using same palette
+### Color/font choices need confirmation:
+1. **Primary dark blue**: Is `#1E40AF` matching the logo? Need exact hex from logo if available.
+2. **Font preference**: Inter vs Plus Jakarta Sans — which better matches "engineering" vibe?
+3. **Additional colors**: Do we need orange/warning colors for tool badges or alerts?
+4. **Gradient strength**: Hero overlay — dark blue (opacity 0.9) or lighter (0.6)?
+
+### Content sections to confirm:
+5. **Company intro section**: What key points must be on homepage? (About, Services, Projects?)
+6. **Line OA contact form**: What fields needed? (Name, Email, Phone, Message only? Or more?)
+7. **Tools/Products section**: Should feature cards link to actual tools or just show services?
+8. **Footer structure**: Links needed? Social media? Copyright notice?
+
+---
+
+## Next Steps
+
+Once questions answered:
+1. Lock exact color palette (hex codes)
+2. Choose primary font family
+3. Define hero images/slides content
+4. Build section components per approved layout
