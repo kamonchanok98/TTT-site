@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import bannerImage from './assets/croped_logo.jpg'
+import solutionImage from './assets/banner-images/solution.svg'
+import teamImage from './assets/banner-images/team.svg'
+import technologyImage from './assets/banner-images/technology.svg'
+import Pricing from './components/Pricing.vue'
+import Testimonials from './components/Testimonials.vue'
 
 const stats = [
   { value: '300+', label: 'เครื่องมือและฟังก์ชัน' },
@@ -47,48 +51,22 @@ const steps = [
 ]
 
 const bannerItems = [
-  {
-    title: 'โซลูชันครบวงจร',
-    subtitle: 'ออกแบบและพัฒนางานให้ตอบโจทย์ทุกความต้องการ',
-    image: bannerImage,
-  },
-  {
-    title: 'ทีมงานมืออาชีพ',
-    subtitle: 'ให้บริการด้วยความรวดเร็วและความใส่ใจในรายละเอียด',
-    image: bannerImage,
-  },
-  {
-    title: 'เทคโนโลยีทันสมัย',
-    subtitle: 'สร้างสรรค์ผลงานด้วยแนวคิดและเครื่องมือที่ทันสมัย',
-    image: bannerImage,
-  },
+  { title: 'โซลูชันครบวงจร', subtitle: 'ออกแบบและพัฒนางานให้ตอบโจทย์ทุกความต้องการ', image: solutionImage },
+  { title: 'ทีมงานมืออาชีพ', subtitle: 'ให้บริการด้วยความรวดเร็วและความใส่ใจในรายละเอียด', image: teamImage },
+  { title: 'เทคโนโลยีทันสมัย', subtitle: 'สร้างสรรค์ผลงานด้วยแนวคิดและเครื่องมือที่ทันสมัย', image: technologyImage },
 ]
 
 const currentSlide = ref(0)
 let autoplayTimer: number | undefined
 
-const goToSlide = (index: number) => {
-  currentSlide.value = index
-}
-
-const nextSlide = () => {
-  currentSlide.value = (currentSlide.value + 1) % bannerItems.length
-}
-
-const prevSlide = () => {
-  currentSlide.value = (currentSlide.value - 1 + bannerItems.length) % bannerItems.length
-}
-
+const goToSlide = (index: number) => (currentSlide.value = index)
+const nextSlide = () => (currentSlide.value = (currentSlide.value + 1) % bannerItems.length)
+const prevSlide = () => (currentSlide.value = (currentSlide.value - 1 + bannerItems.length) % bannerItems.length)
 onMounted(() => {
-  autoplayTimer = window.setInterval(() => {
-    nextSlide()
-  }, 8000)
+  autoplayTimer = window.setInterval(nextSlide, 8000)
 })
-
 onBeforeUnmount(() => {
-  if (autoplayTimer) {
-    window.clearInterval(autoplayTimer)
-  }
+  autoplayTimer && window.clearInterval(autoplayTimer)
 })
 </script>
 
@@ -97,12 +75,13 @@ onBeforeUnmount(() => {
     <header class="topbar">
       <a class="brand" href="#">
         <span class="brand-mark">
-          <img src="./assets/croped_logo.jpg" alt="TTT logo" />
+          <img src="./assets/croped_logo.jpg" alt="Logo" />
         </span>
-        <span>Triple T Engineering & Services</span>
+        Triple T Engineering & Services
       </a>
       <nav class="nav-links">
         <a href="#tools">เครื่องมือ</a>
+        <a href="#pricing">ราคา</a>
         <a href="#features">ฟีเจอร์</a>
         <a href="#contact">ติดต่อ</a>
       </nav>
@@ -113,25 +92,20 @@ onBeforeUnmount(() => {
       <div class="banner-slider">
         <button class="banner-nav banner-nav-left" type="button" aria-label="Previous slide" @click="prevSlide">‹</button>
         <div class="banner-track" :style="{ transform: `translateX(-${currentSlide * 100}%)` }">
-          <article v-for="item in bannerItems" :key="item.title" class="banner-card">
+          <template v-for="item in bannerItems" :key="item.title">
             <img :src="item.image" :alt="item.title" />
             <div class="banner-overlay">
               <h3>{{ item.title }}</h3>
               <p>{{ item.subtitle }}</p>
             </div>
-          </article>
+          </template>
         </div>
         <button class="banner-nav banner-nav-right" type="button" aria-label="Next slide" @click="nextSlide">›</button>
       </div>
       <div class="banner-dots">
-        <button
-          v-for="(item, index) in bannerItems"
-          :key="item.title"
-          class="banner-dot"
-          :class="{ active: currentSlide === index }"
-          :aria-label="`Go to slide ${index + 1}`"
-          @click="goToSlide(index)"
-        />
+        <template v-for="(item, index) in bannerItems" :key="item.title">
+          <button class="banner-dot" :class="{ active: currentSlide === index }" :aria-label="`Go to slide ${index + 1}`" @click="goToSlide(index)" />
+        </template>
       </div>
     </section>
 
@@ -140,23 +114,20 @@ onBeforeUnmount(() => {
         <div class="hero-copy">
           <p class="eyebrow">เครื่องมือออนไลน์สำหรับทุกวัน</p>
           <h1>สร้างงานให้เสร็จเร็วขึ้นด้วยเครื่องมือที่ใช้งานง่าย</h1>
-          <p class="hero-text">
-            จากการจัดการข้อความ ไปจนถึงแปลงหน่วยและสร้าง QR code
-            ทุกอย่างถูกออกแบบมาให้คุณใช้งานได้ทันทีในเบราว์เซอร์
-          </p>
+          <p class="hero-text">จัดการข้อความ แปลงหน่วย สร้าง QR code ใช้งานได้ทันทีในเบราว์เซอร์</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#tools">เริ่มใช้งาน</a>
             <a class="btn btn-secondary" href="#features">ดูฟีเจอร์</a>
           </div>
-
           <div class="stats">
-            <div v-for="item in stats" :key="item.label" class="stat-card">
-              <strong>{{ item.value }}</strong>
-              <span>{{ item.label }}</span>
-            </div>
+            <template v-for="item in stats" :key="item.label">
+              <div class="stat-card">
+                <strong>{{ item.value }}</strong>
+                {{ item.label }}
+              </div>
+            </template>
           </div>
         </div>
-
         <div class="hero-card" aria-label="Preview utilities">
           <div class="preview-top">
             <span class="dot"></span>
@@ -180,14 +151,15 @@ onBeforeUnmount(() => {
           <p class="eyebrow">Featured utilities</p>
           <h2>เลือกเครื่องมือที่คุณต้องการ</h2>
         </div>
-
         <div class="tool-grid">
-          <article v-for="tool in tools" :key="tool.title" class="tool-card">
-            <span class="tool-badge">{{ tool.badge }}</span>
-            <h3>{{ tool.title }}</h3>
-            <p>{{ tool.description }}</p>
-            <a href="#">เปิดใช้งาน</a>
-          </article>
+          <template v-for="tool in tools" :key="tool.title">
+            <div class="tool-card">
+              <span class="tool-badge">{{ tool.badge }}</span>
+              <h3>{{ tool.title }}</h3>
+              <p>{{ tool.description }}</p>
+              <a href="#">เปิดใช้งาน</a>
+            </div>
+          </template>
         </div>
       </section>
 
@@ -196,12 +168,13 @@ onBeforeUnmount(() => {
           <p class="eyebrow">Why it works</p>
           <h2>ทำงานได้สะดวกทุกที่ทุกเวลา</h2>
         </div>
-
         <div class="feature-grid">
-          <div v-for="step in steps" :key="step.title" class="feature-card">
-            <h3>{{ step.title }}</h3>
-            <p>{{ step.text }}</p>
-          </div>
+          <template v-for="step in steps" :key="step.title">
+            <div class="feature-card">
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.text }}</p>
+            </div>
+          </template>
         </div>
       </section>
 
@@ -210,10 +183,13 @@ onBeforeUnmount(() => {
         <p>ทดลองใช้เครื่องมือที่ช่วยให้งานง่ายขึ้นและเร็วขึ้นในเวลาอันสั้น</p>
         <a class="btn btn-primary" href="#">ลองใช้ตอนนี้</a>
       </section>
+
+      <Pricing />
+      <Testimonials />
     </main>
 
     <footer class="footer">
-      <span>© 2026 Triple T Engineering & Services</span>
+      © 2026 Triple T Engineering & Services
     </footer>
   </div>
 </template>

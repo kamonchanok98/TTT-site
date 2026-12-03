@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450">
+  <defs>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1f3d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#21528a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="450" fill="url(#grad3)"/>
+
+  <!-- Tech chip/processor shape -->
+  <g transform="translate(400, 150)">
+    <rect x="0" y="0" width="70" height="80" rx="8" fill="rgba(255,255,255,0.06)"/>
+    <circle cx="35" cy="40" r="30" stroke="#9ed1ff" stroke-width="3" fill="none"/>
+    <circle cx="35" cy="40" r="18" stroke="#6ebcff" stroke-width="2" fill="none" opacity="0.5"/>
+    <circle cx="35" cy="40" r="8" stroke="#7fe5ff" stroke-width="1" fill="none" opacity="0.3"/>
+  </g>
+
+  <!-- Circuit lines -->
+  <path d="M 600 200 L 680 230 L 620 260 L 700 290" stroke="#9ed1ff" stroke-width="4" fill="none" opacity="0.4"/>
+  <circle cx="650" cy="240" r="25" stroke="#6ebcff" stroke-width="2" fill="rgba(110,188,255,0.15)"/>
+
+  <!-- Data blocks -->
+  <rect x="900" y="150" width="15" height="15" rx="3" fill="#9ed1ff" opacity="0.6"/>
+  <rect x="920" y="140" width="15" height="15" rx="3" fill="#7fe5ff" opacity="0.4"/>
+  <rect x="940" y="180" width="15" height="15" rx="3" fill="#6ebcff" opacity="0.5"/>
+
+  <!-- Cloud shapes -->
+  <ellipse cx="750" cy="120" rx="35" ry="25" fill="rgba(110,188,255,0.1)"/>
+  <ellipse cx="780" cy="140" rx="30" ry="22" fill="rgba(110,188,255,0.12)"/>
+  <ellipse cx="750" cy="160" rx="32" ry="24" fill="rgba(110,188,255,0.1)"/>
+
+  <!-- Grid pattern -->
+  <rect width="1200" height="450" fill="url(#grad3)"/>
+</svg>

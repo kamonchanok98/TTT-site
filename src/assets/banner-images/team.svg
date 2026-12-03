@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450">
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0c1b33;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a3d66;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="450" fill="url(#grad2)"/>
+
+  <!-- People silhouettes -->
+  <g transform="translate(350, 180)">
+    <!-- Person 1 -->
+    <circle cx="60" cy="70" r="20" fill="#6ebcff"/>
+    <ellipse cx="60" cy="95" rx="25" ry="18" fill="#4a7bc3" opacity="0.8"/>
+
+    <!-- Person 2 -->
+    <circle cx="180" cy="85" r="22" fill="#9ed1ff"/>
+    <ellipse cx="180" cy="112" rx="28" ry="20" fill="#4a7bc3" opacity="0.7"/>
+
+    <!-- Person 3 -->
+    <circle cx="300" cy="95" r="20" fill="#7fe5ff"/>
+    <ellipse cx="300" cy="122" rx="25" ry="18" fill="#4a7bc3" opacity="0.9"/>
+  </g>
+
+  <!-- Connection lines -->
+  <line x1="60" y1="90" x2="180" y2="105" stroke="#9ed1ff" stroke-width="2" opacity="0.3"/>
+  <line x1="180" y1="105" x2="300" y2="115" stroke="#9ed1ff" stroke-width="2" opacity="0.3"/>
+
+  <!-- Chat bubble -->
+  <path d="M 450 150 L 550 150 L 560 180 L 440 200 Z" fill="rgba(110,188,255,0.18)"/>
+  <circle cx="470" cy="175" r="30" stroke="#9ed1ff" stroke-width="2" fill="none"/>
+
+  <!-- Star shapes -->
+  <polygon points="400,100 410,115 430,115 417,128 423,142 408,133 400,144 392,133 377,142 392,128 379,115 400,115" fill="#9ed1ff" opacity="0.6"/>
+
+  <!-- Grid pattern -->
+  <rect width="1200" height="450" fill="url(#grad2)"/>
+</svg>
