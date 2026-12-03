@@ -1,0 +1,5 @@
+# Local ephemeral build files
+*.tmp
+temp-*
+backup-*
+.cache/
